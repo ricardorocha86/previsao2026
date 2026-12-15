@@ -1,0 +1,240 @@
+/* A identidade do portal usa a mesma marca, Montserrat e amarelo da cobertura. */
+.limites-site {
+  width: min(1180px, calc(100% - clamp(40px, 10vw, 144px)));
+  margin-inline: auto;
+}
+
+.capa-projeto {
+  background: white;
+  color: #102c21;
+}
+
+.capa-projeto :is(h1, h2, h3) {
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.capa-projeto h2 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.capa-projeto section[id] {
+  scroll-margin-top: 1rem;
+}
+
+.abertura {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #001e11;
+  color: white;
+  padding-block: clamp(4rem, 6vw, 6.5rem);
+}
+
+.campo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  height: max(100%, 37.03vw);
+  aspect-ratio: 2061 / 763;
+  transform: translateY(-50%);
+}
+
+.campo img, .trajetorias, .campo::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.campo::after {
+  content: '';
+  background: linear-gradient(90deg, #00231680 0%, #00231655 39%, transparent 62%);
+}
+
+.trajetorias {
+  mask-image: linear-gradient(90deg, transparent 37%, black 51%);
+}
+
+.abertura h1 {
+  font-size: clamp(2.45rem, 5.25vw, 4.85rem);
+  letter-spacing: -.054em;
+  line-height: 1.025;
+}
+
+.abertura h1 span {
+  color: #ffcf26;
+}
+
+.abertura p, .arquivo-copa p {
+  max-width: min(31rem, 44vw);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.6;
+  color: #f3f8f6;
+  margin-top: 1.4rem;
+  text-wrap: pretty;
+}
+
+.botao-capa {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 9px;
+  background: #ffcf26;
+  color: #072619;
+  padding: 1rem 1.4rem;
+  font: 700 .94rem/1.25 Montserrat, sans-serif;
+  transition: background-color .2s;
+}
+
+.botao-capa:hover, .arquivo-copa:hover .botao-capa {
+  background: #ffe275;
+}
+
+.atividades {
+  padding-block: clamp(2.5rem, 4.3vw, 4rem);
+}
+
+.lista-atividades {
+  margin-top: 1.7rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.lista-atividades li {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #123427;
+  color: white;
+  padding: clamp(1.1rem, 2vw, 1.8rem);
+}
+
+/* Cada fotografia ocupa um terço do mesmo arquivo. */
+.lista-atividades li::before,
+.lista-atividades li::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #00130ff5, #00130f91 34%, transparent 74%);
+}
+
+.lista-atividades li::before {
+  background: url('/assets/proximas-atividades.webp') center .4% / auto 303% no-repeat;
+}
+
+.lista-atividades li:nth-child(2)::before { background-position-y: center; }
+.lista-atividades li:nth-child(3)::before { background-position-y: 99.6%; }
+
+.lista-atividades h3 {
+  font-size: clamp(1.33rem, 2vw, 1.78rem);
+  line-height: 1.12;
+  max-width: 15ch;
+  text-shadow: 0 2px 9px #0006;
+}
+
+.arquivo-copa {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: hidden;
+  padding: clamp(2rem, 4.5vw, 4rem);
+  background-color: #03191c;
+  color: white;
+  border-radius: 18px;
+}
+
+.arquivo-copa img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 56%;
+  object-fit: cover;
+  object-position: center 44%;
+  mask-image: linear-gradient(90deg, transparent, black 33%);
+}
+
+.arquivo-copa h2 { max-width: 21ch; text-wrap: balance; }
+.arquivo-copa p { font-size: 1.04rem; max-width: 46%; }
+
+.sobre-projeto {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 10%;
+  padding-block: clamp(3.25rem, 6vw, 6rem);
+}
+
+.sobre-projeto p {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #45564d;
+}
+
+.links-projeto a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #dae3dd;
+  font: 700 1.05rem/1.4 Montserrat, sans-serif;
+  padding: 1.45rem .25rem;
+}
+
+.links-projeto svg, .links-projeto a:hover { color: #087234; }
+
+@media (min-width: 1850px) {
+  .campo {
+    height: 685px;
+    right: calc(50% - 925px);
+    mask-image: linear-gradient(90deg, transparent, black 15% 90%, transparent);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1220px) {
+  .campo { right: calc((100vw - 1270px) * .28); }
+  .abertura h1 { font-size: 5.6vw; }
+  .arquivo-copa h2 { max-width: 52%; }
+  .sobre-projeto { gap: 6%; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .trajetorias { mask-image: linear-gradient(90deg, transparent 49%, black 58%); }
+  .abertura p { max-width: 43vw; }
+}
+
+@media (max-width: 760px) {
+  .abertura { padding: 2.8rem 0 clamp(15.5rem, 62vw, 22.5rem); }
+  .abertura h1 { font-size: clamp(2rem, 10.2vw, 3.75rem); }
+  .abertura p, .arquivo-copa p { max-width: 30rem; margin-top: 1.1rem; font-size: 1rem; }
+  .campo {
+    height: clamp(18rem, 75vw, 26rem);
+    inset: auto 0 0 auto;
+    transform: translateX(10%);
+    mask-image: linear-gradient(transparent, black 31%);
+  }
+  .botao-capa { margin-top: 1.5rem; padding: .95rem 1.1rem; }
+  .lista-atividades, .sobre-projeto { grid-template-columns: 1fr; }
+  .lista-atividades { margin-top: 1.25rem; }
+  .lista-atividades li { aspect-ratio: 1.95; padding: 1.4rem; }
+  .lista-atividades h3 { font-size: clamp(1.5rem, 6.35vw, 2rem); }
+  .arquivo-copa { padding: 1.6rem; padding-bottom: clamp(14.5rem, 63vw, 22.5rem); }
+  .arquivo-copa img {
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(14rem, 63vw, 22rem);
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+  .sobre-projeto { gap: 1rem; }
+}

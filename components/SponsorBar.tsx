@@ -38,6 +38,26 @@ const SPONSORS: Sponsor[] = [
   },
 ];
 
+export function ApoiosProjeto() {
+  return (
+    <div className="limites-site flex flex-wrap items-center gap-5 border-t border-brand-dark/10 py-6">
+      <p className="font-montserrat font-bold">Apoio</p>
+      {SPONSORS.map((apoio) => (
+        <a
+          key={apoio.id}
+          href={apoio.href}
+          title={apoio.title}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className={`inline-flex h-11 items-center rounded-lg px-3 ${apoio.tone}`}
+        >
+          <img src={apoio.logo} alt={apoio.label} className={apoio.logoClassName} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 const SponsorBar: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);

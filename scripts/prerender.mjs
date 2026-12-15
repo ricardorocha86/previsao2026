@@ -7,8 +7,7 @@
  * com:
  *   - <title>, description, canonical e tags Open Graph/Twitter CORRETAS por rota
  *   - um bloco de conteúdo textual indexável (H1 + parágrafos) dentro de #root
- *   - links <a href> internos para todas as rotas (crawlability — a navegação
- *     do app é feita só com <button>, então não há links para o robô seguir)
+ *   - links internos para as páginas do projeto ou para as seções da Copa
  *
  * O bloco em #root é substituído pelo React assim que o app monta, então o
  * usuário continua vendo a SPA normal; ele existe para os robôs.
@@ -24,21 +23,35 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, '..', 'dist');
 const ORIGIN = 'https://www.previsaoesportiva.com.br';
 const OG_IMAGE = `${ORIGIN}/assets/copa_previsoes_hero.webp`;
+const paginasProjeto = new Set(['/', '/pesquisa', '/midia', '/equipe']);
 
-/** Fonte de verdade das rotas. Espelha ROUTES/PAGE_META em App.tsx. */
+/** Fonte de verdade das rotas. Espelha data/rotas.ts e PAGE_META em App.tsx. */
 const routes = [
   {
     path: '/',
-    changefreq: 'daily',
+    changefreq: 'weekly',
     priority: '1.0',
     linkLabel: 'Início',
-    title: 'Previsão Esportiva - Copa do Mundo 2026 🏆',
-    description:
-      'Previsões probabilísticas para a Copa do Mundo 2026 com metodologia científica. Projeto acadêmico de pesquisa e divulgação científica em modelagem estatística do futebol.',
-    h1: 'Previsão Esportiva — probabilidades da Copa do Mundo 2026',
+    title: 'Previsão Esportiva | Estatística e futebol',
+    description: 'Projeto acadêmico de pesquisa e divulgação científica sobre futebol. Estudamos as chances de vitória, classificação e título com modelos estatísticos e simulações.',
+    h1: 'Previsão Esportiva — O futebol em probabilidades',
     body: [
-      'O Previsão Esportiva é um projeto acadêmico de divulgação científica que calcula, com modelagem estatística, as probabilidades de cada seleção avançar de fase e ser campeã da Copa do Mundo de 2026.',
-      'Explore as previsões da Copa 2026, o mapa interativo das 48 seleções, o simulador de partidas, o bolão e a metodologia científica por trás de cada número.',
+      'O Previsão Esportiva reúne pesquisadores de diferentes universidades para estudar o futebol e divulgar a estatística por meio do esporte.',
+      'Nossas próximas atividades incluem o Campeonato Brasileiro, os Campeonatos Estaduais e a Copa do Mundo Feminina.',
+      'Veja também nossa cobertura da Copa do Mundo 2026.',
+    ],
+  },
+  {
+    path: '/cobertura/copa-2026',
+    changefreq: 'monthly',
+    priority: '0.9',
+    linkLabel: 'Cobertura da Copa do Mundo 2026',
+    title: 'Cobertura da Copa do Mundo 2026 | Previsão Esportiva',
+    description: 'Reveja a cobertura da Copa do Mundo 2026 com previsões, reportagens, simulador, mapa das seleções, bolão e balanço final dos modelos.',
+    h1: 'Cobertura da Copa do Mundo 2026',
+    body: [
+      'Reveja como as probabilidades das 48 seleções mudaram ao longo dos 104 jogos e compare as previsões com os resultados em campo.',
+      'Consulte as reportagens, o simulador, o mapa, o bolão e a metodologia da Copa do Mundo 2026.',
     ],
   },
   {
@@ -326,8 +339,12 @@ const escapeHtml = (s) =>
 const escapeAttr = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** Navegação com links reais para todas as rotas (crawlability). */
-const navLinks = routes
+// As duas capas conectam as áreas. As demais páginas mantêm a navegação de sua área.
+const navLinks = (pagina) => routes
+  .filter(({ path }) =>
+    path === '/' || path === '/cobertura/copa-2026' ||
+    paginasProjeto.has(path) === paginasProjeto.has(pagina.path),
+  )
   .map(
     (r) =>
       `<a href="${escapeAttr(r.path)}" style="color:#209927;font-weight:600;text-decoration:none;">${escapeHtml(
@@ -345,7 +362,7 @@ const seoBlock = (r) =>
   r.body
     .map((p) => `<p style="margin:1rem 0;line-height:1.6;">${escapeHtml(p)}</p>`)
     .join('') +
-  `<nav aria-label="Seções do site" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;">${navLinks}</nav>` +
+  `<nav aria-label="Seções do site" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem;">${navLinks(r)}</nav>` +
   `</div>`;
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
@@ -377,7 +394,12 @@ const buildHtml = (r) => {
     /<meta\s+property="og:description"[\s\S]*?\/>/,
     `<meta property="og:description" content="${descAttr}" />`,
   );
-  const ogImg = r.ogImage ? `${ORIGIN}${r.ogImage}` : OG_IMAGE;
+  html = html.replace(
+    /<meta property="og:image:alt"[^>]*>/,
+    `<meta property="og:image:alt" content="${escapeAttr(r.title)}" />`,
+  );
+  const imagemPadrao = paginasProjeto.has(r.path) ? `${ORIGIN}/assets/capa-projeto.webp` : OG_IMAGE;
+  const ogImg = r.ogImage ? `${ORIGIN}${r.ogImage}` : imagemPadrao;
   html = html.replace(
     /<meta property="og:image"[^>]*>/,
     `<meta property="og:image" content="${escapeAttr(ogImg)}" />`,

@@ -1,21 +1,9 @@
-import React from 'react';
-import {
-  Trophy,
-  GraduationCap,
-  Newspaper,
-  Users,
-  ArrowUpRight
-} from 'lucide-react';
+import { Trophy, ArrowUpRight } from 'lucide-react';
+import { ROUTES, type SeguirLink } from '../data/rotas';
 
-type ViewState = 'home' | 'copa' | 'mapa' | 'simulador' | 'bolao' | 'team' | 'science' | 'media' | 'methodology';
-
-interface HomeOverviewProps {
-  onNavigate: (view: ViewState) => void;
-}
-
-const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
+const HomeOverview = ({ seguirLink }: { seguirLink: SeguirLink }) => {
   return (
-    <div className="bg-brand-light pb-24 font-opensans">
+    <div className="bg-brand-light pb-6 font-opensans">
       {/* CORE FEATURES GRID */}
       <section className="max-w-[1080px] mx-auto px-4 py-16">
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -31,9 +19,10 @@ const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
         </div>
 
         {/* PRIMARY HIGHLIGHT: PREVISÕES COPA 2026 */}
-        <div 
-          onClick={() => onNavigate('copa')}
-          className="group relative overflow-hidden rounded-[2.5rem] border-2 border-brand-green bg-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.01] cursor-pointer mb-10"
+        <a
+          href={ROUTES.copa}
+          onClick={seguirLink}
+          className="group block relative overflow-hidden rounded-[2.5rem] border-2 border-brand-green bg-white shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.01] cursor-pointer mb-10"
         >
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-0 items-stretch min-h-[380px]">
             {/* TEXT INFO */}
@@ -71,14 +60,14 @@ const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
               <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-white via-white/10 to-transparent lg:from-white lg:via-white/5 lg:to-transparent pointer-events-none" />
             </div>
           </div>
-        </div>
+        </a>
 
         {/* SECONDARY HIGHLIGHT GRID */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           
           {/* SIMULADOR INTERATIVO */}
-          <div 
-            onClick={() => onNavigate('simulador')}
+          <a href={ROUTES.simulador}
+            onClick={seguirLink}
             className="group relative overflow-hidden rounded-[2rem] border-2 border-brand-dark/5 hover:border-brand-green bg-white hover:shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[400px]"
           >
             <div>
@@ -108,11 +97,11 @@ const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
               <span>Iniciar Simulador</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
-          </div>
+          </a>
 
           {/* BOLÃO COPA 2026 */}
-          <div 
-            onClick={() => onNavigate('bolao')}
+          <a href={ROUTES.bolao}
+            onClick={seguirLink}
             className="group relative overflow-hidden rounded-[2rem] border-2 border-brand-dark/5 hover:border-brand-green bg-white hover:shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[400px]"
           >
             <div>
@@ -142,11 +131,11 @@ const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
               <span>Jogar Bolão</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
-          </div>
+          </a>
 
           {/* MAPA DE SELEÇÕES */}
-          <div 
-            onClick={() => onNavigate('mapa')}
+          <a href={ROUTES.mapa}
+            onClick={seguirLink}
             className="group relative overflow-hidden rounded-[2rem] border-2 border-brand-dark/5 hover:border-brand-green bg-white hover:shadow-2xl transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[400px]"
           >
             <div>
@@ -176,93 +165,10 @@ const HomeOverview: React.FC<HomeOverviewProps> = ({ onNavigate }) => {
               <span>Abrir Mapa</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
-          </div>
+          </a>
         </div>
       </section>
 
-      {/* ABOUT THE PROJECT SECTION */}
-      <section className="max-w-[1080px] mx-auto px-4 py-20 border-t border-brand-dark/10">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="mb-3 font-montserrat text-xs font-bold uppercase tracking-widest text-brand-green">
-            Sobre o Projeto
-          </p>
-          <h2 className="text-3xl md:text-5xl font-montserrat font-black uppercase leading-tight text-brand-dark">
-            Divulgação Científica e Metodologia
-          </h2>
-          <p className="mt-4 text-base text-brand-dark/60 leading-relaxed">
-            Conheça as bases acadêmicas, a repercussão pública, os pesquisadores envolvidos e a fundamentação teórica de nossas previsões.
-          </p>
-        </div>
-
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          {/* SCIENCE CARD */}
-          <button
-            onClick={() => onNavigate('science')}
-            type="button"
-            className="group flex flex-col items-center text-center bg-white border border-brand-dark/5 p-8 rounded-3xl shadow-sm hover:shadow-xl hover:border-brand-green/20 hover:-translate-y-1 transition-all duration-300 w-full min-h-[280px] justify-between"
-          >
-            <div className="p-5 bg-brand-green/5 text-brand-green rounded-2xl group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white transition-all duration-300">
-              <GraduationCap className="w-10 h-10" />
-            </div>
-            <div className="my-4">
-              <span className="font-montserrat font-bold text-sm uppercase text-brand-dark group-hover:text-brand-green transition-colors block">
-                Produção Científica
-              </span>
-              <span className="text-xs text-brand-dark/50 block mt-2 leading-relaxed">
-                Artigos, preprints e materiais acadêmicos do grupo.
-              </span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold font-montserrat uppercase tracking-wider text-brand-dark/40 group-hover:text-brand-green">
-              Acessar Artigos <ArrowUpRight className="h-3.5 h-3.5" />
-            </span>
-          </button>
-
-          {/* MEDIA CARD */}
-          <button
-            onClick={() => onNavigate('media')}
-            type="button"
-            className="group flex flex-col items-center text-center bg-white border border-brand-dark/5 p-8 rounded-3xl shadow-sm hover:shadow-xl hover:border-brand-green/20 hover:-translate-y-1 transition-all duration-300 w-full min-h-[280px] justify-between"
-          >
-            <div className="p-5 bg-brand-green/5 text-brand-green rounded-2xl group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white transition-all duration-300">
-              <Newspaper className="w-10 h-10" />
-            </div>
-            <div className="my-4">
-              <span className="font-montserrat font-bold text-sm uppercase text-brand-dark group-hover:text-brand-green transition-colors block">
-                Na Mídia
-              </span>
-              <span className="text-xs text-brand-dark/50 block mt-2 leading-relaxed">
-                Reportagens e registros de divulgação pública na imprensa.
-              </span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold font-montserrat uppercase tracking-wider text-brand-dark/40 group-hover:text-brand-green">
-              Ver Destaques <ArrowUpRight className="h-3.5 h-3.5" />
-            </span>
-          </button>
-
-          {/* TEAM CARD */}
-          <button
-            onClick={() => onNavigate('team')}
-            type="button"
-            className="group flex flex-col items-center text-center bg-white border border-brand-dark/5 p-8 rounded-3xl shadow-sm hover:shadow-xl hover:border-brand-green/20 hover:-translate-y-1 transition-all duration-300 w-full min-h-[280px] justify-between"
-          >
-            <div className="p-5 bg-brand-green/5 text-brand-green rounded-2xl group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white transition-all duration-300">
-              <Users className="w-10 h-10" />
-            </div>
-            <div className="my-4">
-              <span className="font-montserrat font-bold text-sm uppercase text-brand-dark group-hover:text-brand-green transition-colors block">
-                Equipe de Pesquisa
-              </span>
-              <span className="text-xs text-brand-dark/50 block mt-2 leading-relaxed">
-                Membros, professores e as instituições parceiras envolvidas.
-              </span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold font-montserrat uppercase tracking-wider text-brand-dark/40 group-hover:text-brand-green">
-              Conhecer Equipe <ArrowUpRight className="h-3.5 h-3.5" />
-            </span>
-          </button>
-
-        </div>
-      </section>
     </div>
   );
 };
