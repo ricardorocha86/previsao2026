@@ -43,6 +43,16 @@ export const RESEARCHERS: Researcher[] = [
     affiliation: 'UFSCar', image: '/assets/fotos/luis-ernesto-salasar.webp',
     lattes: 'http://lattes.cnpq.br/5464564215528609',
   },
+  {
+    id: '25', name: 'Nívea Bispo da Silva', coord: true,
+    affiliation: 'UFBA', image: '/assets/fotos/nivea-bispo.webp',
+    lattes: 'https://lattes.cnpq.br/2365687224418330',
+  },
+  {
+    id: '26', name: 'Silvia Regina Ribeiro Lemos Morais', coord: true,
+    affiliation: 'UFBA', image: '',
+    lattes: 'https://lattes.cnpq.br/6884421987050363',
+  },
   // Membros
   {
     id: '5', name: 'David Franco Regalado',
