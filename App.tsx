@@ -128,6 +128,77 @@ function lerEndereco() {
   return { pagina, ancora };
 }
 
+function Teaser2027() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const continueButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element || typeof element.showModal !== 'function') return;
+    element.showModal();
+    continueButton.current?.focus();
+    return () => {
+      if (element.open) element.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="teaser-2027-title"
+      aria-describedby="teaser-2027-description"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border border-emerald-300/35 bg-[#071b17] p-0 text-white shadow-2xl shadow-black/70 backdrop:bg-[#020c0a]/85 backdrop:backdrop-blur-sm"
+    >
+      <div className="relative isolate overflow-hidden px-6 pb-8 pt-12 text-center sm:px-12 sm:pb-10 sm:pt-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(52,211,153,0.24),transparent_70%)]"
+        />
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 500 320"
+          className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-[32rem] rotate-[-18deg] text-emerald-300/15"
+          fill="none"
+          stroke="currentColor"
+        >
+          <rect x="22" y="22" width="456" height="276" rx="12" />
+          <path d="M250 22v276M22 94h75v132H22m456-132h-75v132h75" />
+          <circle cx="250" cy="160" r="52" />
+          <circle cx="250" cy="160" r="2" fill="currentColor" />
+        </svg>
+
+        <form method="dialog">
+          <button
+            type="submit"
+            aria-label="Fechar aviso"
+            className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full text-2xl leading-none text-emerald-50 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.25em] text-emerald-300">
+            Previsão Esportiva • Em breve
+          </p>
+          <h2 id="teaser-2027-title" className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+            O próximo jogo já começou.
+          </h2>
+          <p id="teaser-2027-description" className="mx-auto mt-4 max-w-xs text-base leading-relaxed text-emerald-50/90">
+            Ainda não podemos mostrar o placar. <strong className="text-white">Aguardem novidades em 2027.</strong>
+          </p>
+          <button
+            ref={continueButton}
+            type="submit"
+            className="mt-7 min-h-11 rounded-full bg-emerald-300 px-6 py-2.5 text-sm font-bold text-emerald-950 transition-colors hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200"
+          >
+            Continuar para o site
+          </button>
+        </form>
+      </div>
+    </dialog>
+  );
+}
+
 export default function App() {
   const [{ pagina: currentView, ancora }, definirEndereco] = useState(lerEndereco);
   const naCopa = !paginasDoProjeto.includes(currentView);
@@ -263,6 +334,7 @@ export default function App() {
 
       {naCopa && <SponsorBar />}
 
+      <Teaser2027 />
       <Analytics />
     </div>
   );
