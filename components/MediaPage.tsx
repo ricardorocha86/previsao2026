@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MEDIA_MENTIONS, FEATURED_ARTICLE, TVE_VIDEO_FEATURE } from '../data/mediaMentions';
 import { ExternalLink, Newspaper, TrendingUp, Play, Tv, MonitorPlay, Sparkles, CalendarDays, ArrowUpRight } from 'lucide-react';
 import { MediaMention, MediaEdition } from '../types';
@@ -24,6 +24,57 @@ interface MediaCardProps {
 const MediaCard: React.FC<MediaCardProps> = ({ item }) => {
   const [imgError, setImgError] = useState(false);
   const showImage = Boolean(item.imageUrl) && !imgError;
+
+  if (item.video) {
+    const { duracao, resumo, legendas, chancesTitulo } = item.video;
+    return (
+      <article
+        id={item.id}
+        className="col-span-full grid scroll-mt-24 overflow-hidden rounded-2xl border border-brand-dark/10 bg-white shadow-sm sm:scroll-mt-20 lg:grid-cols-2"
+      >
+        <div className="flex items-center bg-black">
+          <video
+            className="aspect-[4/3] w-full object-contain"
+            aria-label={`${item.outlet} — ${item.title}`}
+            controls
+            playsInline
+            preload="none"
+            poster={item.imageUrl}
+          >
+            <source src={item.link} type="video/mp4" />
+            <track kind="captions" src={legendas} srcLang="pt-BR" label="Português (Brasil)" />
+            <a href={item.link}>Abrir reportagem em MP4</a>
+          </video>
+        </div>
+        <div className="flex flex-col justify-center gap-5 p-5 sm:p-8 xl:p-10">
+          <div className="flex items-center gap-2 font-montserrat text-sm font-bold text-brand-grad2">
+            <Tv className="h-4 w-4" aria-hidden="true" />
+            {item.outlet}
+            <span className="ml-auto text-xs font-medium text-brand-dark/70">{duracao}</span>
+          </div>
+          <div className="space-y-3">
+            <h4 className="text-balance font-montserrat text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+              {item.title}
+            </h4>
+            <p className="leading-relaxed text-brand-dark/80">{resumo}</p>
+          </div>
+          {chancesTitulo && (
+            <div className="border-t border-brand-dark/10 pt-4">
+              <p className="mb-3 text-sm font-semibold">Chances de título na reportagem</p>
+              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {Object.entries(chancesTitulo).map(([selecao, chance]) => (
+                  <div key={selecao}>
+                    <dt className="text-sm text-brand-dark/75">{selecao}</dt>
+                    <dd className="font-montserrat text-xl font-bold tabular-nums text-brand-grad2">{chance}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  }
 
   return (
     <a
@@ -78,6 +129,12 @@ const MediaCard: React.FC<MediaCardProps> = ({ item }) => {
 const MediaPage: React.FC = () => {
   const [featuredImageError, setFeaturedImageError] = useState(false);
   const [articleImageError, setArticleImageError] = useState(false);
+
+  // A página é carregada sob demanda, depois que o navegador procura a âncora.
+  useEffect(() => {
+    const destino = window.location.hash.slice(1);
+    if (destino) document.getElementById(destino)?.scrollIntoView();
+  }, []);
 
   return (
     <div className="bg-brand-light min-h-screen pb-24 text-brand-dark">

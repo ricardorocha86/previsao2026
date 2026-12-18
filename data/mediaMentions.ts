@@ -152,12 +152,25 @@ export const MEDIA_MENTIONS: MediaMention[] = [
     imageUrl: 'https://analisereal.com/wp-content/uploads/2014/06/boxplot.png',
   },
   {
-    id: '8',
-    outlet: 'EPTV',
+    id: 'eptv-2010',
+    outlet: 'Jornal da EPTV',
     logo: 'EPTV',
     edition: '2010',
-    title: 'Prof. Louzada-Neto dá entrevista na EPTV explicando modelo estatístico de previsão',
-    link: 'https://www.facebook.com/share/v/1DXw96kvMG/',
+    title: 'As favoritas da Copa de 2010',
+    link: '/assets/reportagem-eptv-copa-2010.mp4',
+    imageUrl: '/assets/reportagem-eptv-copa-2010.webp',
+    video: {
+      duracao: '2min48s',
+      resumo:
+        'Em uma das primeiras reportagens sobre o Previsão Esportiva, o professor Francisco Louzada, da UFSCar, explica como combinar o ranking da FIFA com a opinião de especialistas para avaliar as seleções.',
+      legendas: '/assets/reportagem-eptv-copa-2010.vtt',
+      chancesTitulo: {
+        Espanha: '18,97%',
+        Holanda: '13,59%',
+        Brasil: '10,26%',
+        Argentina: '7,88%',
+      },
+    },
   },
   {
     id: '12',

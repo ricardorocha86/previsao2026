@@ -47,4 +47,10 @@ export interface MediaMention {
   link: string;
   edition: MediaEdition;
   imageUrl?: string; // imagem de divulgação (og:image) da matéria; ausente => usa o indicador
+  video?: {
+    duracao: string;
+    resumo: string;
+    legendas: string;
+    chancesTitulo?: Record<string, string>;
+  };
 }
