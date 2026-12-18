@@ -26,7 +26,7 @@ const MediaCard: React.FC<MediaCardProps> = ({ item }) => {
   const showImage = Boolean(item.imageUrl) && !imgError;
 
   if (item.video) {
-    const { duracao, resumo, legendas, chancesTitulo } = item.video;
+    const { duracao, resumo, legendas } = item.video;
     return (
       <article
         id={item.id}
@@ -58,19 +58,6 @@ const MediaCard: React.FC<MediaCardProps> = ({ item }) => {
             </h4>
             <p className="leading-relaxed text-brand-dark/80">{resumo}</p>
           </div>
-          {chancesTitulo && (
-            <div className="border-t border-brand-dark/10 pt-4">
-              <p className="mb-3 text-sm font-semibold">Chances de título na reportagem</p>
-              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {Object.entries(chancesTitulo).map(([selecao, chance]) => (
-                  <div key={selecao}>
-                    <dt className="text-sm text-brand-dark/75">{selecao}</dt>
-                    <dd className="font-montserrat text-xl font-bold tabular-nums text-brand-grad2">{chance}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
         </div>
       </article>
     );

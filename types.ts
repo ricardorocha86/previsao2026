@@ -51,6 +51,5 @@ export interface MediaMention {
     duracao: string;
     resumo: string;
     legendas: string;
-    chancesTitulo?: Record<string, string>;
   };
 }

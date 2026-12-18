@@ -164,12 +164,6 @@ export const MEDIA_MENTIONS: MediaMention[] = [
       resumo:
         'Em uma das primeiras reportagens sobre o Previsão Esportiva, o professor Francisco Louzada, da UFSCar, explica como combinar o ranking da FIFA com a opinião de especialistas para avaliar as seleções.',
       legendas: '/assets/reportagem-eptv-copa-2010.vtt',
-      chancesTitulo: {
-        Espanha: '18,97%',
-        Holanda: '13,59%',
-        Brasil: '10,26%',
-        Argentina: '7,88%',
-      },
     },
   },
   {
